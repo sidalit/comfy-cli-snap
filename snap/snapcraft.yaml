@@ -9,7 +9,10 @@ description: |
   Submit workflows, inspect jobs, upload inputs and download results.
 
   Connect to the separately installed comfyui snap for a local server and
-  GPU runtime, or use a remote server or Comfy Cloud.
+  GPU runtime, or use a remote server or Comfy Cloud. If the local server
+  connection is missing, connect it with:
+
+     sudo snap connect comfy-cli:server comfyui:server
 license: GPL-3.0-only
 grade: stable
 confinement: strict
