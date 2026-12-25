@@ -5,12 +5,30 @@ title: Comfy CLI
 icon: snap/gui/comfy-cli.png
 summary: Run ComfyUI workflows and manage local or cloud jobs from the terminal
 description: |
-  Comfy CLI provides command-line access to ComfyUI servers and Comfy Cloud.
+  Comfy CLI controls ComfyUI servers and Comfy Cloud from your terminal.
   Submit workflows, inspect jobs, upload inputs and download results.
 
-  Connect to the separately installed comfyui snap for a local server and
-  GPU runtime, or use a remote server or Comfy Cloud. If the local server
-  connection is missing, connect it with:
+  **Requirements**
+
+  You need a ComfyUI server, either from the comfyui snap on this machine or
+  on another machine, or a Comfy Cloud account.
+
+  **Getting started**
+
+  With the comfyui snap installed and running:
+
+     comfy-cli nodes ls --where local
+     comfy-cli run --workflow workflow.json --where local --wait
+
+  With Comfy Cloud:
+
+     comfy-cli cloud login
+     comfy-cli jobs ls --where cloud
+
+  **Access**
+
+  Comfy CLI can use files in your home directory. If it does not find the
+  server of the comfyui snap, run:
 
      sudo snap connect comfy-cli:server comfyui:server
 license: GPL-3.0-only
